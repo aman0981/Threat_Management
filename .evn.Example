@@ -1,0 +1,17 @@
+# Django settings
+SECRET_KEY=django-insecure-change-this-to-a-secure-random-string
+DEBUG=True
+
+# Database (PostgreSQL)
+DB_NAME="your_db_name"
+DB_USER="username"
+DB_PASSWORD="password"
+DB_HOST=localhost
+DB_PORT=5432
+
+# Logging
+LOG_LEVEL=INFO
+
+# JWT
+ACCESS_TOKEN_LIFETIME_MINUTES=30
+REFRESH_TOKEN_LIFETIME_DAYS=1

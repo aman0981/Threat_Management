@@ -1,0 +1,5 @@
+.env
+__pycache__
+settings.py
+venv
+migrations

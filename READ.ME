@@ -1,0 +1,88 @@
+# Threat Management System – Backend (Django REST API)
+
+## 📌 Project Overview
+This project is a backend Threat Management System built using Django and Django REST Framework.  
+It provides APIs for ingesting security events, automatically generating alerts based on severity, and managing alerts with role-based access control.
+
+The system supports:
+- JWT-based authentication
+- Role-based authorization (Admin, Analyst)
+- Automatic alert generation for high-risk events
+- Secure and scalable REST APIs
+- PostgreSQL as the database
+
+---
+
+## 🏗️ Tech Stack
+- Python 3.12+
+- Django
+- Django REST Framework
+- PostgreSQL
+- JWT Authentication (SimpleJWT)
+- django-filter
+
+---
+
+## 👥 User Roles
+| Role | Permissions |
+|---|---|
+Admin | Full access (create events, update alerts) |
+Analyst | Read-only access to alerts |
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+```bash
+git clone <repository-url>
+cd Threat_Management
+python -m venv venv
+source venv/bin/activate   # Linux / Mac
+venv\Scripts\activate      # Windows
+pip install -r requirements.txt
+CREATE DATABASE threat_management_db;
+CREATE USER threat_user WITH PASSWORD 'cyethack';
+GRANT ALL PRIVILEGES ON DATABASE threat_management_db TO threat_user;
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+
+🔐 Authentication (JWT)
+Obtain Token:
+POST /api/token/
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+Use Token
+Add header to all protected APIs:
+Authorization: Bearer <access_token>
+| Method | Endpoint                 | Description                |
+| ------ | ------------------------ | -------------------------- |
+| GET    | `/api/accounts/profile/` | Get logged-in user profile |
+| POST   | `/api/token/`            | Obtain JWT token           |
+| POST   | `/api/token/refresh/`    | Refresh JWT token          |
+
+| Method | Endpoint       | Access         |
+| ------ | -------------- | -------------- |
+| POST   | `/api/events/` | Admin, Analyst |
+
+{
+  "source_name": "Firewall",
+  "event_type": "MALWARE",
+  "severity": "HIGH",
+  "description": "Suspicious malware detected"
+}
+| Method | Endpoint                                | Access         |
+| ------ | --------------------------------------- | -------------- |
+| GET    | `/api/alerts/`                          | Admin, Analyst |
+| GET    | `/api/alerts/?status=OPEN`              | Admin, Analyst |
+| GET    | `/api/alerts/?event__severity=CRITICAL` | Admin, Analyst |
+| PATCH  | `/api/alerts/{id}/status/`              | Admin only     |
+{
+  "status": "RES"
+}
+
